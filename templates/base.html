@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wishlist{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% if session.admin %}
+    <div class="admin-header">
+        <div class="admin-header-content">
+            <span>Admin Mode</span>
+            <nav class="admin-nav">
+                <a href="{{ url_for('add_product') }}">Add Product</a>
+                <a href="{{ url_for('manage_categories') }}">Manage Categories</a>
+                <a href="{{ url_for('edit_css') }}">Edit Site CSS</a>
+            </nav>
+        </div>
+    </div>
+    {% endif %}
+    <header>
+        <h1>Wishlist</h1>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            {% block sidebar %}
+            <div class="quick-filters">
+                <h3>Categories</h3>
+                {% for category in categories %}
+                    <a href="{{ url_for('index', category=category.id) }}">{{ category.name }}</a>
+                {% endfor %}
+                <a href="{{ url_for('index', max_price=25) }}">Under $25</a>
+                <a href="{{ url_for('index', tags='gaming') }}">Gaming Gear</a>
+                <a href="{{ url_for('index') }}">All Products</a>
+                {% if session.admin %}
+                <a href="{{ url_for('manage_categories') }}" class="admin-link">Edit Categories</a>
+                <a href="{{ url_for('logout') }}" class="admin-link">Logout</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="admin-link">Admin Login</a>
+                {% endif %}
+            </div>
+            {% endblock %}
+        </aside>
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block sidebar %}
+    <div class="filter-form">
+        <form action="{{ url_for('index') }}" method="get">
+            <h3>Filter</h3>
+            <input type="text" name="tags" placeholder="Tags (comma-separated)" value="{{ request.args.get('tags', '') }}">
+            <input type="number" name="min_price" placeholder="Min Price" value="{{ request.args.get('min_price', '') }}">
+            <input type="number" name="max_price" placeholder="Max Price" value="{{ request.args.get('max_price', '') }}">
+            <input type="text" name="site" placeholder="Website" value="{{ request.args.get('site', '') }}">
+            <button type="submit">Filter</button>
+        </form>
+    </div>
+    <div class="quick-filters">
+        <h3>Categories</h3>
+        <a href="{{ url_for('index', max_price=25) }}">Under $25</a>
+        <a href="{{ url_for('index', tags='gaming') }}">Gaming Gear</a>
+        <a href="{{ url_for('index') }}">All Products</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="product-list">
+        {% for product in products %}
+        <div class="product-list-item">
+            <div class="product-list-image">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                </a>
+            </div>
+            <div class="product-list-details">
+                <div class="product-list-header">
+                    <h2><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+                </div>
+                <p class="product-list-description">{{ product.description | truncate(120) }}</p>
+                <div class="tags">
+                    {% for tag in product.tags %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="product-list-stats">
+                <p class="price">${{ product.price }}</p>
+                <a href="{{ product.url }}" class="btn external-link-btn" target="_blank">View Site</a>
+            </div>
+        </div>
+        {% else %}
+        <p>No products found.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

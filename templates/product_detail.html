@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>{{ product.name }}</h1>
+    </header>
+    <div class="container">
+        <div class="product-detail">
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+            <div class="product-info">
+                <h2>{{ product.name }}</h2>
+                <p>{{ product.description }}</p>
+                <p class="price">${{ product.price }}</p>
+                <div class="tags">
+                    {% for tag in product.tags %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                <a href="{{ product.url }}" target="_blank" class="button">View Original Listing</a>
+                <a href="/" class="button">Back to Products</a>
+                <div class="delete-form">
+                    <form action="{{ url_for('delete_product', product_id=product.id) }}" method="post">
+                        <input type="text" name="username" placeholder="Admin Username" required>
+                        <button type="submit" class="button delete-button">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
